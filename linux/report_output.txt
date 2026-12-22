@@ -1,0 +1,14 @@
+TECHNOVA SERVER REPORT
+Current Date:
+Tue Dec 22 08:05:15 AM EST 2026
+Hostname:
+kali
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        79G   17G   58G  23% /
+TechNova Directory:
+total 12
+drwxr-xr-x 2 root root 4096 Dec 22 08:04 dev
+drwxr-xr-x 2 root root 4096 Dec 22 08:04 guest
+drwxr-xr-x 2 root root 4096 Dec 22 08:04 staff
+                                                    

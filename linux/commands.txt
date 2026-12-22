@@ -1,0 +1,58 @@
+# Module 4 - every command used (Kali Linux in a VirtualBox VM)
+# Option B (VM): we used a VM because Kali was already installed and it behaves like a real server.
+
+# 1. Create the folders
+sudo mkdir -p /srv/technova/staff /srv/technova/dev /srv/technova/guest
+ls -l /srv/technova
+
+# 2. Create three groups
+sudo groupadd staff
+sudo groupadd developers
+sudo groupadd guests
+
+# 3. Create one user in each group
+sudo useradd -m -g staff staffuser
+sudo useradd -m -g developers devuser
+sudo useradd -m -g guests guestuser
+
+# 4. Owners and permissions
+sudo chown root:staff /srv/technova/staff
+sudo chown root:developers /srv/technova/dev
+sudo chown root:guests /srv/technova/guest
+sudo chmod 2770 /srv/technova/staff
+sudo chmod 2770 /srv/technova/dev
+sudo chmod 2750 /srv/technova/guest
+ls -ld /srv/technova/*
+
+# 5. Test the access
+sudo -u staffuser touch /srv/technova/staff/test.txt
+sudo -u devuser touch /srv/technova/dev/test.txt
+sudo -u guestuser ls /srv/technova/guest
+sudo -u guestuser ls /srv/technova/staff
+sudo -u guestuser touch /srv/technova/guest/test.txt
+
+# 6. The report script
+nano linux/server_report.sh
+chmod +x linux/server_report.sh
+./linux/server_report.sh
+./linux/server_report.sh > linux/report_output.txt
+cat linux/report_output.txt
+
+# 7. Install and start nginx
+sudo apt update
+sudo apt install nginx -y
+nginx -v
+apt policy nginx
+sudo systemctl stop apache2
+sudo systemctl enable --now nginx
+sudo systemctl status nginx
+curl -I http://127.0.0.1
+
+# 8. Publish the Module 3 website
+sudo cp index.html /var/www/html/index.html
+sudo cp style.css /var/www/html/
+sudo cp script.js /var/www/html/
+sudo chmod 755 /var/www/html
+sudo chmod 644 /var/www/html/index.html /var/www/html/style.css /var/www/html/script.js
+curl -I http://127.0.0.1/style.css
+# Open http://127.0.0.1/index.html in Firefox
