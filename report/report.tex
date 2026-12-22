@@ -1,0 +1,477 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+
+\renewcommand{\ttdefault}{pcr}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{tnblue}{HTML}{003366}
+\definecolor{tnlight}{HTML}{0077CC}
+\definecolor{codebg}{HTML}{F5F7FA}
+\titleformat{\section}{\Large\bfseries\color{tnblue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{tnlight}}{\thesubsection}{0.6em}{}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small TechNova Secure Solutions -- Lab 14 Report}
+\fancyhead[R]{\small Group 4}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,backgroundcolor=\color{codebg},columns=fullflexible,xleftmargin=2pt,xrightmargin=2pt,showstringspaces=false}
+
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\textwidth,height=0.36\textheight,keepaspectratio]{img/#1}\caption{#3}\end{figure}}
+\newcommand{\preparedby}[1]{\par\smallskip\noindent\fcolorbox{tnlight}{codebg}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small\textbf{\color{tnblue}Prepared by:} \textbf{#1}}}\par\medskip}
+
+\begin{document}
+
+% ---------------- Title page ----------------
+\begin{titlepage}
+\centering
+\vspace*{1.2cm}
+{\large Computer Workshop -- Lab 14\\International Islamic University Islamabad\par}
+\vspace{1.4cm}
+{\Huge\bfseries\color{tnblue} TechNova Secure Solutions\par}
+\vspace{0.3cm}
+{\LARGE Digital Office in a Box\par}
+\vspace{0.3cm}
+{\large Open-Ended Lab Report\par}
+\vspace{1.4cm}
+{\large\bfseries Group 4\par}
+\vspace{0.4cm}
+\begin{tabular}{ll}
+Alizeh Nauman & 024661/BECS/F26\\
+Warda Fatima & 025173/BECS/F26\\
+Fatima Malik & 025159/BECS/F26\\
+Quratulain Sarwar & 025135/BECS/F26\\
+Dur-e-shewar Khalid & 024572/BECS/F26\\
+\end{tabular}
+\vspace{1.0cm}
+
+{\large 22 December 2026\par}
+\vspace{0.4cm}
+GitHub repository:\\ \texttt{https://github.com/alizehnauman29-blip/technova-group4}
+\vspace{1.0cm}
+
+\begin{minipage}{0.85\textwidth}
+\textbf{Abstract.} TechNova Secure Solutions is a start-up opening an office for about 85 devices in three groups: Staff, Developers and Guests. In this lab our group of five acted as the IT team. We planned the hardware and operating systems, divided the network with VLSM and tested it in Packet Tracer, built the company website, prepared a Linux server that publishes the site, analysed a login log to find an attacker, and applied basic Windows security. Everything is kept in one shared GitHub repository, and this report explains what we built, why we chose it, and what we would improve.
+\end{minipage}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------------- 1 Introduction ----------------
+\section{Introduction}
+The lab asks the group to set up a small office from nothing. There is no single right answer. Marks go to clear decisions that can be explained, so each section below says what we built and why we chose it. The work is split into a setup step and seven modules:
+
+\begin{enumerate}
+\item \textbf{Setup:} the GitHub repository and its folders.
+\item \textbf{Module 1:} hardware and operating system plan.
+\item \textbf{Module 2:} network design (VLSM and Packet Tracer).
+\item \textbf{Module 3:} company website (HTML, CSS, JavaScript).
+\item \textbf{Module 4:} Linux server and publishing the website.
+\item \textbf{Module 5:} login log investigation with Python.
+\item \textbf{Module 6:} securing the office (Windows security).
+\item \textbf{Module 7:} this report (LaTeX).
+\end{enumerate}
+
+Each module section starts with the name of the member who prepared it. The report itself (Module 7) was written and compiled by Alizeh Nauman, using the work and screenshots of all five members.
+
+% ---------------- 2 Repository ----------------
+\section{Setup: repository and teamwork}
+\preparedby{Alizeh Nauman}
+We created a public repository called \texttt{technova-group4} on GitHub and added the eight folders the manual asks for: \texttt{docs}, \texttt{network}, \texttt{web}, \texttt{linux}, \texttt{python}, \texttt{security}, \texttt{report} and \texttt{screenshots}. Git ignores empty folders, so each one first held a small \texttt{.gitkeep} file. We chose the short name \texttt{technova-group4} instead of roll numbers because five members share the repository. The README lists the members, who made which module, and how to open or run each part.
+
+\fig{setup_folders.png}{0.95}{The repository with the eight required folders (first version).}
+
+\fig{setup_readme.png}{0.85}{The final README with the members and modules table.}
+
+\subsection{Who did what}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|p{3.4cm}|p{4.2cm}|p{6.3cm}|}
+\hline
+\textbf{Member} & \textbf{Work} & \textbf{Main files in the repository}\\ \hline
+Alizeh Nauman & Setup (repository), Module 2, Module 7 (final report) & \texttt{README.md}, \texttt{network/ip\_plan.md}, \texttt{network/office.pkt}, \texttt{report/}\\ \hline
+Warda Fatima & Module 1 and Module 5 & \texttt{docs/hardware\_plan.md}, \texttt{python/log\_analysis.ipynb}, \texttt{suspicious\_ips.txt}, \texttt{block\_ips.bat}\\ \hline
+Dur-e-shewar Khalid & Module 3 & \texttt{web/index.html}, \texttt{style.css}, \texttt{script.js}\\ \hline
+Quratulain Sarwar & Module 4 & \texttt{linux/commands.txt}, \texttt{server\_report.sh}, Module 4 pictures\\ \hline
+Fatima Malik & Module 6 & \texttt{security/evidence.md} and its pictures\\ \hline
+\end{tabular}
+\caption{Contribution of each member}
+\end{table}
+
+All five members were added to the work through the repository. Four members have their own commits, which GitHub shows on the Contributors page. The Module 3 files were uploaded by Alizeh on behalf of their author, and the commit messages say whose work they are.
+
+\fig{collaborators.png}{0.95}{Collaborators of the repository (GitHub settings).}
+
+\fig{contributors.png}{0.95}{Contributors page, showing the commits of each member.}
+
+% ---------------- 3 Module 1 ----------------
+\section{Module 1: Hardware and operating system plan}
+\preparedby{Warda Fatima}
+
+\subsection{Our lab PC}
+We first looked at the PC we were working on. Task Manager gave the CPU, memory and disk. Task Manager does not show the motherboard, so we used this PowerShell command:
+
+\begin{lstlisting}[caption={Command used to read the motherboard}]
+Get-CimInstance Win32_BaseBoard | Select-Object Manufacturer,Product
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Item} & \textbf{What we found}\\ \hline
+CPU & AMD Ryzen 5 4500U with Radeon Graphics; 6 cores, base speed 2.38 GHz; virtualization enabled\\ \hline
+RAM & 16.0 GB DDR4 at 3200 MT/s (15.3 GB usable); SODIMM; 1 of 2 slots used\\ \hline
+Storage & NVMe SSD, 239 GB, system disk (C:)\\ \hline
+Motherboard & Manufacturer HP, product 8830\\ \hline
+Graphics & Integrated AMD Radeon Graphics\\ \hline
+\end{tabular}
+\caption{Hardware of the lab PC}
+\end{table}
+
+\fig{m1_cpu.png}{0.8}{Task Manager: CPU.}
+\fig{m1_mem.png}{0.8}{Task Manager: memory.}
+\fig{m1_disk.png}{0.8}{Task Manager: disk 0 (C:).}
+\fig{m1_ps.png}{0.8}{PowerShell output for the motherboard.}
+
+\subsection{Staff workstation (budget PKR 120,000)}
+We chose parts that are cheap but good enough for office work. A graphics card is not needed because the CPU has built-in graphics.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{|p{2cm}|p{3.7cm}|p{7.2cm}|r|}
+\hline
+\textbf{Component} & \textbf{Choice} & \textbf{Reason} & \textbf{PKR}\\ \hline
+CPU & Intel Core i3-12100 (boxed) & 4 cores, 8 threads, built-in graphics and a cooler in the box; enough for Office, browser and email & 27,999\\ \hline
+Motherboard & Gigabyte H610M-H V3 & Cheap board for 12th-gen CPUs, uses cheaper DDR4, has an M.2 slot & 24,225\\ \hline
+RAM & Crucial 16 GB DDR4-3200 & 16 GB is comfortable for many tabs; one stick leaves a free slot for an upgrade & 25,990\\ \hline
+Storage & Lexar NM620 512 GB NVMe & Fast start-up; shared files live on the server, so 512 GB is enough & 23,000\\ \hline
+Power supply & Corsair VS550 (550 W) & Low power use without a graphics card, so 550 W is a wide margin; 3-year warranty & 7,300\\ \hline
+\multicolumn{3}{|r|}{\textbf{Total} (left in budget: 11,486 for a case and peripherals)} & \textbf{108,514}\\ \hline
+\end{tabular}
+\caption{Staff workstation}
+\end{table}
+
+\subsection{Small server (budget PKR 300,000)}
+The server hosts the website, keeps the shared Staff, Developers and Guests folders, and runs containers.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{|p{2cm}|p{3.7cm}|p{7.2cm}|r|}
+\hline
+\textbf{Component} & \textbf{Choice} & \textbf{Reason} & \textbf{PKR}\\ \hline
+CPU & Intel Core i5-12400 (tray) & 6 cores, 12 threads; runs the web server, shares and several containers; keeps built-in graphics & 50,999\\ \hline
+CPU cooler & DeepCool AG400 & A tray CPU has no cooler; this one suits a machine that stays on all day & 6,999\\ \hline
+Motherboard & ASUS PRIME B660M-A D4 & Four RAM slots, Intel gigabit network chip, M.2 and SATA for both drives & 50,030\\ \hline
+RAM & 2 x Crucial 16 GB DDR4-3200 & 32 GB in dual channel for containers and virtual machines; not ECC because of cost (a limitation) & 51,980\\ \hline
+Storage (system) & Lexar NM620 1 TB NVMe & Holds Ubuntu, the website, Docker images and shared folders & 37,990\\ \hline
+Storage (backup) & Seagate BarraCuda 2 TB HDD & A separate disk for backups, so one failure does not lose everything & 23,137\\ \hline
+Power supply & Corsair CX550 (80 PLUS Bronze) & Better efficiency and reliability for 24-hour use & 14,290\\ \hline
+\multicolumn{3}{|r|}{\textbf{Total} (left in budget: 64,575 for a case, a UPS and a second NVMe drive)} & \textbf{235,425}\\ \hline
+\end{tabular}
+\caption{Small server}
+\end{table}
+
+Prices come from Pakistani shop listings (found through qeemat.com.pk and the shop pages) in December 2026. They change often, so they must be checked again before buying.
+
+\subsection{Operating system plan}
+The server runs \textbf{Ubuntu Server LTS}, because it is free, gets security updates for years, and matches the Linux used in Module 4. For the developers we chose \textbf{Windows 11 with an Ubuntu virtual machine} in VirtualBox. Developers need Windows for Office, meetings, VS Code and Git, and they need Linux because the server runs Ubuntu. A virtual machine gives both without changing disk partitions, and a snapshot lets them undo mistakes. Dual boot was rejected because it needs a restart every time and partition mistakes can leave a PC unable to start.
+
+\textbf{Risk:} Windows and the virtual machine share the same RAM and CPU, so a 16 GB PC can become slow, and the VM will not start if virtualization is off in the BIOS. We would add a second 16 GB RAM module to each developer PC (about PKR 26,000) and check the virtualization setting on every new machine.
+
+\subsection{Extension: motherboard diagram}
+Figure~\ref{fig:diagram} is a simplified drawing of the staff board and where each chosen part connects. For a real reference, Figure~\ref{fig:board} shows an older HP desktop board photographed in the workshop, with its main connectors numbered: 1 CPU socket, 2 RAM slots, 3 PCIe x16 slot, 4 PCIe x1 slots, 5 24-pin ATX power, 6 4-pin CPU power, 7 SATA ports, 8 CMOS battery, 9 chipset heatsink, 10 IDE connector.
+
+\begin{figure}[H]\centering\includegraphics[width=0.95\textwidth]{img/m1_diagram.png}\caption{Simplified diagram of the staff workstation board (our own drawing, not to scale).}\label{fig:diagram}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.8\textwidth,height=0.4\textheight,keepaspectratio]{img/m1_board_labeled.png}\caption{An HP desktop board (IPIEL-LA) with its connectors numbered.}\label{fig:board}\end{figure}
+
+% ---------------- 4 Module 2 ----------------
+\section{Module 2: Network design}
+\preparedby{Alizeh Nauman}
+We were given the block 192.168.20.0/24. We divided it with VLSM: the largest group (Staff, 50 devices) got the largest subnet first, and the smallest group (Guests, 10 devices) got the smallest subnet. This wastes the fewest addresses and the subnets do not overlap. The gateway of each subnet is its first host address.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{|l|l|l|l|l|l|}
+\hline
+Department & Network & Mask & Usable hosts & Broadcast & Gateway\\ \hline
+Staff (/26) & 192.168.20.0 & 255.255.255.192 & .1--.62 & .63 & 192.168.20.1\\ \hline
+Developers (/27) & 192.168.20.64 & 255.255.255.224 & .65--.94 & .95 & 192.168.20.65\\ \hline
+Guests (/28) & 192.168.20.96 & 255.255.255.240 & .97--.110 & .111 & 192.168.20.97\\ \hline
+\end{tabular}
+\caption{VLSM address plan}
+\end{table}
+
+The Developers network was built in Cisco Packet Tracer as a star: one 2960 switch, three PCs and one server. Every cable is straight-through, because each cable joins an end device (PC or server) to a switch, which are different kinds of device. The devices received these addresses:
+
+\begin{itemize}
+\item PC0: 192.168.20.66, PC1: 192.168.20.67, PC2: 192.168.20.68
+\item Server0: 192.168.20.69 (mask 255.255.255.224, gateway 192.168.20.65)
+\end{itemize}
+
+We chose a \textbf{star topology}. Its advantage is that a broken cable only cuts off one device. Its disadvantage is that if the switch fails, the whole network goes down.
+
+\fig{m2_topology.png}{0.95}{The Developers network in Packet Tracer (star topology).}
+
+A ping from PC0 to PC1, PC2 and Server0 worked each time: 4 packets sent, 4 received, 0\% loss.
+
+\fig{m2_ping.png}{0.95}{Successful ping from PC0 to PC1, PC2 and Server0.}
+
+% ---------------- 5 Module 3 ----------------
+\section{Module 3: Company website}
+\preparedby{Dur-e-shewar Khalid}
+The website is one landing page for TechNova made from three files in the \texttt{web} folder. We kept the design simple, with a dark blue and light blue palette so it looks like a real company site.
+
+\begin{itemize}
+\item \textbf{index.html:} a header with the company name and navigation, a main area with three sections (About, Services, Contact), and a footer.
+\item \textbf{style.css:} flexbox for the header, cards for the sections, and a media query for screens 600px wide or smaller, where the header and menu stack in a column.
+\item \textbf{script.js:} checks the contact form and adds two extra features: a dark-mode button and the current year in the footer.
+\end{itemize}
+
+The form checks that the name is not empty, that the email contains \texttt{@} and a dot, and that the message has at least 10 characters. A red or green message appears under the form, and the page does not reload.
+
+\begin{lstlisting}[caption={Part of script.js: form checks}]
+document.getElementById("contactForm").addEventListener("submit", function(event){
+  event.preventDefault();
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let message = document.getElementById("message").value;
+  let result = document.getElementById("result");
+
+  if(name == ""){
+    result.innerHTML = "Name cannot be empty";
+    result.style.color = "red";
+    return;
+  }
+  if(!email.includes("@") || !email.includes(".")){
+    result.innerHTML = "Invalid Email";
+    result.style.color = "red";
+    return;
+  }
+  if(message.length < 10){
+    result.innerHTML = "Message must be at least 10 characters";
+    result.style.color = "red";
+    return;
+  }
+  result.innerHTML = "Form Submitted Successfully!";
+  result.style.color = "green";
+});
+\end{lstlisting}
+
+\fig{m3_full_width_top.png}{0.95}{The website at full width: header, About and Services.}
+\fig{m3_full_width_form.png}{0.95}{The contact form and the footer with the current year (full width).}
+\fig{m3_400px_top.png}{0.6}{The website at 400px width: the header stacks in a column.}
+\fig{m3_400px_form.png}{0.6}{The contact form at 400px width.}
+\fig{m3_validation_error.png}{0.85}{A validation error shown in red under the form.}
+
+% ---------------- 6 Module 4 ----------------
+\section{Module 4: Linux server and containers}
+\preparedby{Quratulain Sarwar}
+We chose the virtual machine option: \textbf{Kali Linux in VirtualBox}. We already had the VM installed, and a VM behaves like a real server. The commands used are saved in \texttt{linux/commands.txt}.
+
+\fig{m4_01_kali_linux_environment.png}{0.6}{The Kali Linux environment.}
+
+\subsection{Folders, groups and permissions}
+We created \texttt{/srv/technova} with the sub-folders \texttt{staff}, \texttt{dev} and \texttt{guest} using \texttt{mkdir -p}, and three groups: \texttt{staff}, \texttt{developers} and \texttt{guests}. Each folder belongs to root and to its group. Staff and developers can read and write their own folder (mode 2770). Guests can only read their folder (mode 2750). The \texttt{2} at the start is the setgid bit, so new files keep the folder's group.
+
+\begin{lstlisting}[caption={Folder owners and permissions}]
+sudo chown root:staff /srv/technova/staff
+sudo chown root:developers /srv/technova/dev
+sudo chown root:guests /srv/technova/guest
+sudo chmod 2770 /srv/technova/staff
+sudo chmod 2770 /srv/technova/dev
+sudo chmod 2750 /srv/technova/guest
+ls -ld /srv/technova/*
+\end{lstlisting}
+
+\fig{m4_02_office_directories.png}{0.8}{The three folders created under /srv/technova.}
+\fig{m4_03_folder_permissions.png}{0.9}{Owners, groups and permissions shown with \texttt{ls -ld}.}
+
+\subsection{Server report script}
+The script \texttt{linux/server\_report.sh} prints the date, the hostname, the disk usage and a list of \texttt{/srv/technova}. We made it executable with \texttt{chmod +x}, ran it, and saved the output with \texttt{>} into \texttt{linux/report\_output.txt}.
+
+\begin{lstlisting}[caption={server\_report.sh}]
+#!/bin/bash
+echo "TECHNOVA SERVER REPORT"
+
+echo "Current Date:"
+date
+
+echo "Hostname:"
+hostname
+
+echo "Disk Usage:"
+df -h /
+
+echo "TechNova Directory:"
+ls -l /srv/technova
+\end{lstlisting}
+
+\begin{lstlisting}[caption={report\_output.txt (output of the script)}]
+TECHNOVA SERVER REPORT
+Current Date:
+Tue Dec 22 08:05:15 AM EST 2026
+Hostname:
+kali
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        79G   17G   58G  23% /
+TechNova Directory:
+total 12
+drwxr-xr-x 2 root root 4096 Dec 22 08:04 dev
+drwxr-xr-x 2 root root 4096 Dec 22 08:04 guest
+drwxr-xr-x 2 root root 4096 Dec 22 08:04 staff
+\end{lstlisting}
+
+\fig{m4_04_server_report_script_and_output.png}{0.6}{The script open in the nano editor.}
+\fig{m4_10_script_output.png}{0.8}{Running the script and saving its output (run on a second Kali VM, so the folders show default permissions).}
+
+\subsection{Publishing the website with Nginx}
+Nginx 1.30.6 was installed and started with \texttt{systemctl}. Apache was stopped first so it would not use port 80. The website files were copied to \texttt{/var/www/html}. At first the style sheet returned a ``forbidden'' answer because of file permissions, so we set the web folder to 755 and the files to 644. Then the site loaded in Firefox at \texttt{http://127.0.0.1/index.html}.
+
+\fig{m4_05_nginx_installed_and_running.png}{0.8}{Nginx installed and running.}
+\fig{m4_07_apache_stopped_nginx_running.png}{0.8}{Apache stopped and Nginx running.}
+\fig{m4_06_website_copied_and_nginx_config.png}{0.8}{Website files copied to the Nginx folder.}
+\fig{m4_08_css_access_confirmed.png}{0.8}{The style sheet is reachable after fixing the permissions.}
+\fig{m4_09_technova_website_running_in_kali_firefox.png}{0.6}{A TechNova test page served by Nginx in Firefox. This is the first plain test page; the final Module 3 website is shown in Section 5.}
+
+% ---------------- 7 Module 5 ----------------
+\section{Module 5: Login log investigation}
+\preparedby{Warda Fatima}
+The task is to find out who is attacking the office server. We used Python with pandas in a Jupyter-style notebook (\texttt{python/log\_analysis.ipynb}). The log file \texttt{auth\_log.csv} has the columns \texttt{timestamp}, \texttt{username}, \texttt{source\_ip} and \texttt{result} (SUCCESS or FAILED). It holds 20 records of logins between 08:00 and 09:35 on 20 December 2026. The IP addresses are fictional examples.
+
+\textbf{Note:} the instructor's file was not available when we worked, so our notebook first creates a sample log with the same columns. Every later step reads \texttt{auth\_log.csv}, so the real file can be used by skipping the first cell.
+
+The steps were: load the file and show the first 5 rows, count successful and failed attempts, count the failures for each source IP, choose a threshold, draw a bar chart, and save the suspicious IPs and a firewall script.
+
+\begin{lstlisting}[caption={Counting failed attempts and finding suspicious IPs}]
+df = pd.read_csv("auth_log.csv")
+failed_logs = df[df["result"] == "FAILED"]
+ip_counts = failed_logs["source_ip"].value_counts()
+top_5_ips = ip_counts.head(5)
+
+threshold = 10
+suspicious_ips = ip_counts[ip_counts > threshold]
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|r|l|}
+\hline
+\textbf{Source IP} & \textbf{Failed attempts} & \textbf{Above threshold?}\\ \hline
+203.0.113.10 & 12 & Yes (suspicious)\\ \hline
+198.51.100.22 & 5 & No\\ \hline
+192.0.2.15 & 1 & No\\ \hline
+\end{tabular}
+\caption{Failed logins for each source IP}
+\end{table}
+
+Out of 20 attempts, 2 succeeded and 18 failed. We chose a threshold of \textbf{10 failed attempts}. A normal user may mistype a password a few times, but not more than ten times, so an address above 10 is treated as suspicious. The choice matters: with a threshold of 4, 198.51.100.22 (5 failures) would be flagged too, which may block a user who only forgot a password. With 10, only the clearly abnormal address is flagged. Only 203.0.113.10 is above 10 (12 failures).
+
+\fig{m5_cell_load.png}{0.7}{Loading the file: first 5 rows and the number of records (20).}
+\fig{m5_cell_counts.png}{0.7}{Counting successful and failed attempts.}
+\fig{m5_cell_top5.png}{0.7}{Top IP addresses by failed attempts.}
+\fig{m5_cell_threshold.png}{0.95}{Threshold 10 and the suspicious IP found.}
+\fig{m5_chart.png}{0.8}{Bar chart of the failed attempts for the top IP addresses.}
+
+The suspicious IP was saved in \texttt{suspicious\_ips.txt}, and one Windows Firewall command for each such IP was saved in \texttt{block\_ips.bat}:
+
+\begin{lstlisting}[caption={suspicious\_ips.txt}]
+203.0.113.10
+\end{lstlisting}
+\begin{lstlisting}[caption={block\_ips.bat}]
+netsh advfirewall firewall add rule name="Block 203.0.113.10" dir=in action=block remoteip=203.0.113.10
+\end{lstlisting}
+
+% ---------------- 8 Module 6 ----------------
+\section{Module 6: Securing the office}
+\preparedby{Fatima Malik}
+This work was done on a Windows PC in an administrator PowerShell window. Each item was checked with a command and a screenshot. The checklist is saved in \texttt{security/evidence.md}.
+
+\begin{lstlisting}[caption={Commands used in Module 6}]
+net user opsuser * /add
+net localgroup Administrators
+net accounts
+net accounts /minpwlen:8 /maxpwage:90
+netsh advfirewall firewall show rule name="Block Suspicious IP"
+netsh advfirewall firewall show rule name="Block-TCP-23-In"
+net share
+Start-MpScan -ScanType QuickScan
+Get-MpComputerStatus
+\end{lstlisting}
+
+\subsection{Standard user}
+The user \texttt{opsuser} was created with \texttt{net user opsuser * /add}. The list from \texttt{net localgroup Administrators} does not contain it, so it is a standard user and cannot change the system.
+\fig{m6_user.png}{0.75}{The Administrators group list and the details of \texttt{opsuser}.}
+
+\subsection{Password policy}
+The minimum length was set to 8 and the maximum age to 90 days. We saved the \texttt{net accounts} output before and after the change. Before: maximum age 42 days, minimum length 0. After: maximum age 90 days, minimum length 8.
+\fig{m6_pw_before.png}{0.75}{\texttt{net accounts} before the change.}
+\fig{m6_pw_after.png}{0.75}{\texttt{net accounts} after the change.}
+
+\subsection{Firewall}
+One rule blocks the suspicious address from Module 5 (203.0.113.10), and one blocks inbound TCP port 23 (Telnet). Both were confirmed with \texttt{netsh advfirewall firewall show rule}.
+\fig{m6_firewall.png}{0.95}{The two firewall rules: Block Suspicious IP (203.0.113.10) and Block-TCP-23-In.}
+
+\subsection{Shared folder}
+The folder \texttt{TechNova\_Share} was created in \texttt{C:\textbackslash} and shared so that \texttt{opsuser} has Read access only and the Administrators group has Full Control. The share was checked with \texttt{net share}.
+\fig{m6_folder.png}{0.7}{The folder \texttt{TechNova\_Share} on drive C.}
+\fig{m6_share_perm.png}{0.6}{Share permissions of the folder.}
+\fig{m6_security_tab.png}{0.6}{The Security tab with \texttt{opsuser} and Administrators.}
+\fig{m6_net_share.png}{0.85}{The folder created and listed by \texttt{net share}.}
+
+\subsection{Defender quick scan}
+A quick scan was started with \texttt{Start-MpScan -ScanType QuickScan}. The result was checked with \texttt{Get-MpComputerStatus}, which shows the quick scan start and end time and that antivirus protection is on.
+\fig{m6_scan.png}{0.7}{Starting the quick scan and reading the status.}
+\fig{m6_scan2.png}{0.7}{More of the Defender status (quick scan times, protection on).}
+
+% ---------------- 9 Repo contents ----------------
+\section{Repository contents}
+This is the final structure of the repository. The folder \texttt{screenshots} also holds the pictures used above.
+
+\begin{lstlisting}[caption={Repository structure}]
+technova-group4/
+  README.md
+  docs/        hardware_plan.md (+ two PDF write-ups)
+  network/     ip_plan.md, office.pkt
+  web/         index.html, style.css, script.js
+  linux/       commands.txt, server_report.sh, report_output.txt
+  python/      log_analysis.ipynb, suspicious_ips.txt,
+               block_ips.bat, auth_log.csv
+  security/    evidence.md
+  report/      report.tex, report.pdf
+  screenshots/ all pictures
+\end{lstlisting}
+
+% ---------------- 10 Conclusion ----------------
+\section{Conclusion}
+\textbf{What worked.} The repository is complete and every member's work is in it. The VLSM plan fits all three groups, and the Packet Tracer network answered every ping. The hardware plans stay inside both budgets. The website passes all the form checks and changes layout at 600px. The Linux folders and permissions work, and Nginx serves a page. The Python notebook finds the address with the most failed logins and writes a ready firewall script. The Windows security checklist was completed with proof for every item.
+
+\textbf{What did not go perfectly.} Two small things: the Nginx test in Module 4 used a first plain test page, and the Module 5 analysis used a sample log, because the instructor's file was not available. Both are explained in their sections, and neither changes the method.
+
+\textbf{What we would improve.} We would publish the final Module 3 site with Nginx and take a new screenshot. We would repeat Module 5 with the instructor's log and create the firewall rule from \texttt{block\_ips.bat}. We would also add all collaborators early and plan the folder and file names together.
+
+\end{document}
