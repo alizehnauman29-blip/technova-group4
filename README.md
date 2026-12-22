@@ -5,13 +5,12 @@ Group 4, Computer Workshop, International Islamic University Islamabad (Lab 14)
 ## Members and modules
 | Member | Roll number | Work |
 |--------|-------------|------|
-| Alizeh Nauman | 024661/BECS/F26 | Setup (GitHub repository), Module 2 (network design) |
+| Alizeh Nauman | 024661/BECS/F26 | Setup (GitHub repository), Module 2 (network design), Module 7 (final report) |
 | Warda Fatima | 025173/BECS/F26 | Module 1 (hardware and OS plan), Module 5 (login log) |
 | Dur-e-shewar Khalid | 024572/BECS/F26 | Module 3 (company website) |
 | Quratulain Sarwar | 025135/BECS/F26 | Module 4 (Linux server) |
 | Fatima Malik | 025159/BECS/F26 | Module 6 (securing the office) |
 
-Module 7 (the LaTeX report) was compiled by the whole group.
 
 ## How to open or run each part
 - **docs/hardware_plan.md** (Module 1): open it on GitHub. It shows the hardware tables and the OS plan.
